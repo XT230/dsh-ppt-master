@@ -36,7 +36,8 @@
     "README.md"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": "^0.4.0-alpha.1"
   },
   "keywords": [
     "deepseek-harness",
@@ -58,7 +59,7 @@
     "js-yaml": "^4.1.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "@deepseek-ai/dsh": "^0.4.0-alpha.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {

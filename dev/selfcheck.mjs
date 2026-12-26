@@ -179,6 +179,16 @@ console.log('package manifest')
   check('the declared bundle patch exists', fileInfo(join(root, manifest.dsh?.bundle?.patch ?? 'missing')).isFile, manifest.dsh?.bundle?.patch)
   check('the client half targets the web platform', manifest.dsh?.client?.platform === 'web')
   check('the dsh peer range is declared', typeof manifest.peerDependencies?.['@deepseek-ai/dsh'] === 'string')
+  check(
+    'the dsh engine range is declared',
+    typeof manifest.engines?.dsh === 'string' && manifest.engines.dsh.length > 0 && !manifest.engines.dsh.startsWith('workspace:'),
+    manifest.engines?.dsh,
+  )
+  check(
+    'the dsh engine and peer ranges agree',
+    manifest.engines?.dsh === manifest.peerDependencies?.['@deepseek-ai/dsh'],
+    `${manifest.engines?.dsh} vs ${manifest.peerDependencies?.['@deepseek-ai/dsh']}`,
+  )
   check('published files are whitelisted', Array.isArray(manifest.files) && manifest.files.includes('lib/'))
 }
 
